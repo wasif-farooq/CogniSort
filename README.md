@@ -1,143 +1,121 @@
-# AI File Organizer MCP Server
+# CogniSort - AI-Powered File Organizer MCP Server
 
-An MCP (Model Context Protocol) server that provides file metadata for AI analysis, then executes organization plans. Uses OpenCode's AI session instead of separate API keys.
+An MCP (Model Context Protocol) server that intelligently organizes files using AI to analyze content. Uses OpenCode's AI session - no separate API keys needed.
 
 ## Quick Start
 
-```bash
-# Install dependencies
-pip install -r requirements.txt
+### Installation
 
-# Setup with OpenCode, Codex, and Claude Desktop
+```bash
+# Clone the repository
+git clone <repo-url>
+cd fileOrganizerMcp
+
+# Install
+pip install -e .
+
+# Setup MCP integrations
 python3 setup.py --all
+
+# Or use the CLI
+./bin/cognisort setup --all
 ```
 
-## Prerequisites
-
-- Python 3.8+
-- One of: OpenCode, Codex, or Claude Desktop installed
-
-## Features
-
-- **Batch Analysis** - Scan folders, get file previews for AI to analyze
-- **Smart Previews** - Text shows content, images show dimensions, binaries show type
-- **Plan Execution** - Move files to AI-suggested folders
-- **Duplicate Handling** - Auto-renames duplicate filenames
-- **Undo Support** - Revert operations anytime
-- **Safety** - Never moves hidden files, skips protected folders
-
-## Setup
-
-### 1. Install Dependencies
+### Usage
 
 ```bash
-pip install -r requirements.txt
+# Start MCP server
+cognisort run
+
+# Configure integrations
+cognisort setup --all        # Setup all
+cognisort setup --opencode   # Setup OpenCode only
+
+# Check status
+cognisort setup --status
 ```
 
-### 2. Configure AI Assistants
+## Commands
 
-```bash
-# Interactive setup (recommended)
-python3 setup.py
-
-# Or configure specific assistant
-python3 setup.py --opencode
-python3 setup.py --codex
-python3 setup.py --claude
-```
-
-Available options:
-- `--all` - Configure all detected assistants
-- `--status` - Show current configuration
-- `--remove` - Remove MCP from all assistants
-- `--dry-run` - Preview changes without applying
-
-## Available MCP Tools
-
-### analyze_files
-
-Scan a folder and return file metadata with previews.
-
-```python
-analyze_files(folder_path="~/Downloads")
-```
-
-### analyze_single_file
-
-Analyze a single file in detail.
-
-```python
-analyze_single_file(file_path="~/Documents/invoice.pdf")
-```
-
-### execute_organization
-
-Execute the organization plan after user approval.
-
-```python
-execute_organization(
-    folder_path="~/Downloads",
-    plan=[
-        {"file": "invoice.pdf", "folder": "Invoices"},
-        {"file": "photo.jpg", "folder": "Images"}
-    ]
-)
-```
-
-### undo_organization
-
-Undo the last file move operation.
-
-### undo_all_operations
-
-Undo all file moves in this session.
+| Command | Description |
+|---------|-------------|
+| `cognisort` | Show help |
+| `cognisort --version` | Show version |
+| `cognisort run` | Start MCP server |
+| `cognisort run --debug` | Start with debug logging |
+| `cognisort setup` | Interactive setup (menu) |
+| `cognisort setup --all` | Auto-setup all available assistants |
+| `cognisort setup --opencode` | Setup OpenCode only |
+| `cognisort setup --status` | Show configuration status |
 
 ## User Workflow
 
-```
-1. USER: "organize Downloads"
+1. **Install**: `pip install -e .`
+2. **Setup**: `cognisort setup --all`
+3. **Use via AI Assistant**:
+   ```
+   "organize my Downloads folder"
+   ```
+4. **AI analyzes** and shows you a plan
+5. **You approve** - files get organized!
 
-2. OPENCODE calls analyze_files
-   → Returns file list with previews
+## How It Works
 
-3. OPENCODE AI analyzes:
-   "Based on file contents:
-   
-   📁 Invoices/ → invoice.pdf
-   📁 Images/    → photo.jpg
-   
-   Say 'go' to execute."
+This server is designed to work with AI assistants (OpenCode, Codex, Claude Desktop):
 
-4. USER: "go"
+1. **User** asks AI to organize a folder
+2. **AI** calls `analyze_files` → gets file list with previews
+3. **AI** analyzes content, shows user a plan
+4. **User** reviews and says "go"
+5. **AI** calls `execute_organization` → files are moved
 
-5. OPENCODE calls execute_organization
+## Configuration Files
 
-6. ✅ Files moved!
-```
+- OpenCode: `~/.config/opencode/opencode.json`
+- Codex: `~/.codex/config.toml`
+- Claude Desktop: `~/Library/Application Support/Claude/claude_desktop_config.json`
 
 ## Requirements
 
 ```
+Python 3.8+
 mcp>=1.0.0
 python-magic>=0.4.27
 ```
 
-## Testing
+## Development
 
 ```bash
+# Install in development mode
+pip install -e .
+
+# Run tests
 python3 -m pytest tests/
+
+# Run CLI
+./bin/cognisort --help
+
+# Run server
+./bin/cognisort run
 ```
 
 ## Project Structure
 
 ```
 fileOrganizerMcp/
-├── server.py          # MCP server implementation
-├── setup.py          # Setup script for AI assistants
-├── requirements.txt  # Python dependencies
-├── README.md         # This file
-├── .gitignore        # Git ignore rules
-└── tests/             # Test files
+├── bin/
+│   └── cognisort           # CLI wrapper
+├── cognisort/
+│   ├── cli.py              # CLI interface
+│   ├── main.py            # MCP server entry
+│   ├── config/            # Configuration
+│   ├── core/              # Core business logic
+│   ├── mcp_handlers/      # MCP handlers
+│   ├── logger_config/     # Logging
+│   └── utils/             # Utilities
+├── setup.py                # MCP setup script
+├── pyproject.toml         # Package config
+└── README.md
 ```
 
 ## License

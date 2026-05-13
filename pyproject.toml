@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cognisort"
+version = "1.0.0"
+description = "AI-Powered File Organizer MCP Server"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "CogniSort", email = "info@cognisort.dev"}
+]
+keywords = ["mcp", "file-organizer", "ai", "productivity"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "python-magic>=0.4.27",
+]
+
+[project.scripts]
+cognisort = "cognisort.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cognisort/cognisort"
+Repository = "https://github.com/cognisort/cognisort"
+Issues = "https://github.com/cognisort/cognisort/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cognisort*"]
+
+[tool.setuptools.package-data]
+cognisort = ["__init__.py"]
