@@ -40,8 +40,8 @@ def print_status(msg, status='info'):
 
 
 class MCPSetup:
-    MCP_SERVER_NAME = "ai-file-organizer"
-    SERVER_PATH = Path(__file__).parent / "server.py"
+    MCP_SERVER_NAME = "cognisort"
+    SERVER_PATH = Path(__file__).parent / "cognisort" / "main.py"
 
     def __init__(self, dry_run=False, verbose=False):
         self.dry_run = dry_run
