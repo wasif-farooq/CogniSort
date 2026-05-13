@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-file-organizer": {
+      "command": "python",
+      "args": ["/full/path/to/server.py"],
+      "env": {
+        "MCP_AI_PROVIDER": "ollama",
+        "MCP_AI_MODEL": "llama2"
+      }
+    }
+  }
+}
